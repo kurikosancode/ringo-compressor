@@ -46,7 +46,7 @@ PRESETS = {
 class CompressorApp:
     def __init__(self, root):
         self.root = root
-        root.title("Video Compressor")
+        root.title("Ringo Compressor")
         root.geometry("1000x750")
         root.minsize(760, 560)
         self._dark = False
@@ -79,7 +79,7 @@ class CompressorApp:
         frame.columnconfigure(0, weight=1)
         frame.rowconfigure(2, weight=1)
 
-        ttk.Label(frame, text="Video Compressor",
+        ttk.Label(frame, text="Ringo Compressor",
                   font=("DejaVu Sans", 16, "bold")).grid(
                       row=0, column=0, sticky="w", pady=(0, 8))
 
