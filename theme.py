@@ -165,9 +165,9 @@ def apply_theme(root, dark: bool = False) -> dict:
     style.configure("Title.TLabel", background=p["bg"], foreground=p["text"],
                     font=FONT_TITLE)
 
-    def _button(name, bg, fg, hover):
-        style.configure(name, background=bg, foreground=fg, font=FONT,
-                        borderwidth=1, relief="flat", padding=(10, 5),
+    def _button(name, bg, fg, hover, padding=(10, 5), font=FONT):
+        style.configure(name, background=bg, foreground=fg, font=font,
+                        borderwidth=1, relief="flat", padding=padding,
                         bordercolor=p["border"])
         style.map(name, background=[("active", hover),
                                     ("disabled", p["surface_alt"])],
@@ -175,6 +175,8 @@ def apply_theme(root, dark: bool = False) -> dict:
 
     _button("TButton", p["surface"], p["text"], p["surface_alt"])
     _button("Accent.TButton", p["accent"], p["accent_text"], p["accent_hover"])
+    _button("Big.TButton", p["accent"], p["accent_text"], p["accent_hover"],
+            padding=(18, 9), font=FONT_BOLD)
     _button("Danger.TButton", p["danger"], "#ffffff", p["danger_hover"])
     _button("Segment.TButton", p["surface_alt"], p["muted"], p["surface"])
     _button("SegmentSelected.TButton", p["surface"], p["text"], p["surface"])
@@ -210,7 +212,7 @@ def apply_theme(root, dark: bool = False) -> dict:
 
     style.configure("Treeview", background=p["field"],
                     foreground=p["field_text"], fieldbackground=p["field"],
-                    borderwidth=0, font=FONT)
+                    borderwidth=0, font=FONT, rowheight=28)
     style.configure("Treeview.Heading", background=p["surface_alt"],
                     foreground=p["text"], font=FONT_BOLD)
     style.map("Treeview", background=[("selected", p["accent"])],
@@ -218,7 +220,7 @@ def apply_theme(root, dark: bool = False) -> dict:
 
     style.configure("TProgressbar", troughcolor=p["progress_trough"],
                     background=p["accent"], bordercolor=p["progress_trough"],
-                    borderwidth=0, thickness=8)
+                    borderwidth=0, thickness=10)
     style.configure("TScrollbar", troughcolor=p["bg"],
                     background=p["surface_alt"], bordercolor=p["border"],
                     arrowcolor=p["muted"])

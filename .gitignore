@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 compressed_cache/
+settings.json
+settings.tmp.json

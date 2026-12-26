@@ -1,2 +1,4 @@
 # GUI icon rendering only; transcoding uses the system ffmpeg/ffprobe.
 Pillow==13.0.0
+# Optional: enables drag-and-drop of files/folders onto the window.
+tkinterdnd2
