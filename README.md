@@ -10,9 +10,11 @@ own little project next to `ringo-organize` and `drive-manager`.
 - Audio is always copied untouched; output is MP4 (H.264, faststart).
 - Encodes are cached in `compressed_cache/` keyed by source + settings, so
   re-runs and (with identical settings) Drive Manager uploads reuse them.
-  Any encode failure falls back to copying the original file.
+  Any encode failure falls back to copying the original file (keeping its
+  original extension, since the bytes are unchanged).
 - Originals are never modified. With no output folder set, results land next
-  to each source as `<name>__compressed.mp4`.
+  to each source as `<name>__compressed.mp4`. Already-compressed
+  (`__compressed`) outputs are skipped when adding files/folders.
 
 ## Run
 

@@ -43,6 +43,27 @@ PRESETS = {
 }
 
 
+def _output_dest(src, base, output_root, compressed):
+    """Destination for one result.
+
+    Encodes are MP4; fallbacks copy the original bytes, so they keep the
+    source extension instead of getting a misleading ``.mp4`` name.
+    Never resolves to the source itself (output folder == source folder).
+    """
+    suffix = ".mp4" if compressed else (src.suffix.lower() or ".mp4")
+    if output_root is not None:
+        try:
+            rel = src.relative_to(base)
+        except ValueError:
+            rel = Path(src.name)
+        dest = output_root / rel.with_suffix(suffix)
+    else:
+        dest = src.with_name(f"{src.stem}__compressed{suffix}")
+    if dest.resolve() == src.resolve():
+        dest = src.with_name(f"{src.stem}__compressed{suffix}")
+    return dest
+
+
 class CompressorApp:
     def __init__(self, root):
         self.root = root
@@ -167,6 +188,7 @@ class CompressorApp:
         for path in paths:
             path = Path(path)
             if path.suffix.lower() in VIDEO_EXTENSIONS \
+                    and not path.stem.endswith("__compressed") \
                     and all(p != path for p, _ in self._queue_items):
                 self._queue_items.append((path, base_root))
                 self.listbox.insert("end", str(path))
@@ -258,14 +280,7 @@ class CompressorApp:
                 return ("error", src, None, None)
             cached = compress_video(src, encoder=encoder, crf=crf,
                                     max_height=max_height, preset="medium")
-            if output_root is not None:
-                try:
-                    rel = src.relative_to(base)
-                except ValueError:
-                    rel = Path(src.name)
-                dest = output_root / rel.with_suffix(".mp4")
-            else:
-                dest = src.with_name(f"{src.stem}__compressed.mp4")
+            dest = _output_dest(src, base, output_root, cached is not None)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(cached if cached is not None else src, dest)
             kind = "compressed" if cached is not None else "fallback"
